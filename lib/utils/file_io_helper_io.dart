@@ -1,0 +1,14 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+Future<Uint8List?> readFileIOImpl(String filePath) async {
+  try {
+    final file = File(filePath);
+    if (await file.exists()) {
+      return await file.readAsBytes();
+    }
+  } catch (e) {
+    print('Error reading file: $e');
+  }
+  return null;
+}
